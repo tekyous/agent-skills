@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "tekyous",
+  "version": "1.3.5",
+  "description": "Choose and draw your tech stack with Tekyous: stack recommendations grounded in a curated developer tools catalogue, tool comparisons, and tech stack diagrams for your README that open editable in the Tekyous builder. Bundles the Tekyous MCP server and two skills.",
+  "author": {
+    "name": "Tekyous",
+    "email": "contact@tekyous.dev",
+    "url": "https://tekyous.dev"
+  },
+  "homepage": "https://tekyous.dev/agents",
+  "repository": "https://github.com/tekyous/agent-skills",
+  "license": "MIT",
+  "keywords": [
+    "tech-stack",
+    "tech-stack-diagram",
+    "tech-stack-recommendation",
+    "diagram",
+    "readme",
+    "developer-tools",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "tekyous": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

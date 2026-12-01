@@ -34,6 +34,17 @@ It adds the Tekyous MCP server and both skills. They start by themselves when yo
 run them as `/tekyous:tech-stack-recommendation` and `/tekyous:tech-stack-diagram`. Grok Build installs the same plugin:
 `grok plugin install tekyous/agent-skills`.
 
+### Hermes Agent and Antigravity: the same plugin
+
+```bash
+hermes plugins install tekyous && hermes plugins enable tekyous   # Hermes Agent (installs disabled)
+agy plugin install https://github.com/tekyous/agent-skills        # Antigravity
+```
+
+Both add the MCP server and both skills, from `plugin.json` and `mcp.json` (Hermes, Agent Plugins v1) and
+`.antigravity-plugin/` with `mcp_config.json` (Antigravity). Hermes marks the server untrusted, so it would ask before
+any tool not annotated read-only; all eight are.
+
 ### Any agent with skills: the skills
 
 ```bash
@@ -113,7 +124,9 @@ structure, C4 levels, sequence or entity-relationship diagrams.
 - **Sent:** for a diagram, the spec only: tool names, group titles, captions, notes and connector labels. For a
   recommendation, the project type, experience level, language and the tools looked up. Never file contents,
   environment values or credentials. The skills tell the agent not to open `.env` files or keys.
-- **To:** `mcp.tekyous.dev` (the server) and `img.tekyous.dev` (the image). The offline route sends nothing.
+- **To:** `mcp.tekyous.dev` (the server) and `img.tekyous.dev` (the image). Without an MCP connection, the diagram
+  skill calls the same server over HTTPS with curl; it also downloads the PNG into the repo. The offline route sends
+  nothing.
 - **Stored:** images for 30 days. The diagram itself lives in its link, which anyone holding it can open, so keep
   anything private out of names and notes. Calls are logged without IP addresses for 90 days.
   Details: [tekyous.dev/privacy](https://tekyous.dev/privacy#mcp-server).
@@ -128,6 +141,8 @@ structure, C4 levels, sequence or entity-relationship diagrams.
 | `skills/tech-stack-diagram/` | The diagram skill: `SKILL.md`, the spec guidance and the offline encoder |
 | `.claude-plugin/` | The Claude Code plugin (`plugin.json`) and this repository as its marketplace (`marketplace.json`) |
 | `.mcp.json` | The plugin's connection to the Tekyous MCP server |
+| `plugin.json`, `mcp.json` | The same plugin as an [Agent Plugins v1](https://agent-plugins.org) package, for Hermes Agent |
+| `.antigravity-plugin/`, `mcp_config.json` | The same plugin for Antigravity |
 | `assets/icon.png`, each skill's `assets/` and `agents/openai.yaml` | Icons and display names for skill and plugin listings (ClawHub, Codex) |
 | `server.json` | The server's entry in the [MCP Registry](https://registry.modelcontextprotocol.io), which Glama and other directories copy |
 | `glama.json` | Names this repository's maintainers on [Glama](https://glama.ai) |

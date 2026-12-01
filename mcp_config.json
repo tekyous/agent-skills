@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tekyous": {
+      "serverUrl": "https://mcp.tekyous.dev/mcp?src=antigravity-plugin"
+    }
+  }
+}
