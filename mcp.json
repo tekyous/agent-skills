@@ -3,7 +3,7 @@
   "mcpServers": {
     "tekyous": {
       "type": "streamable-http",
-      "url": "https://mcp.tekyous.dev/mcp?src=hermes-plugin"
+      "url": "https://mcp.tekyous.dev/mcp?src=agent-plugin"
     }
   }
 }
