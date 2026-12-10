@@ -56,6 +56,14 @@ tools ("nextjs", "postgresql"). Use a custom tool only for what the catalogue do
 Put the core groups first. A service the app only calls (a contact form, email, analytics) goes in a side group:
 `"side": "app"` on the group draws it under (or beside) the App group, only as big as its tools.
 
+Where things run is optional. When the user says it ("Next.js on Vercel, Postgres on Supabase") or the diagram is
+about deployment, put `"hostedOn"` on the tool: a hosting tool on the diagram (`{"slug": "nextjs", "hostedOn":
+"vercel"}`), or `"managed"` for a self-hostable tool run in its vendor's cloud. The card shows the host's logo and the
+host shows its tools. A custom tool can run on a host too; a custom host needs `"category": "hosting-cloud"`. Leave it
+out otherwise, or offer it. Opened in the builder, it makes the Cost & hosting estimate more precise (a tool on a host
+counts the host's plan); that is still an estimate from starting prices. An assignment the builder would refuse comes
+back as a `hosting` warning and is left out.
+
 Pick the look for where the picture goes; the default is not always the best one:
 - **Cards** (`"display": {"preset": ...}`): `simple` (logo and name, the default), `standard` (adds the category),
   `detailed` (category, subcategory and pricing), `tile` (logo over name) or `icon` (logos only, for a badge row or
